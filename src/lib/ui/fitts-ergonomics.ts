@@ -165,7 +165,16 @@ const THUMB_ZONE_PENALTIES = {
   hard_to_reach: 1.6,
 } as const;
 
-/** Evaluate how difficult a mobile target is to reach with the thumb. */
+/**
+ * Evaluates how difficult a mobile target is to reach with the thumb.
+ *
+ * @param targetOffsetYPx Distance from the bottom of the viewport
+ * (bottom-origin coordinate, in pixels).
+ * @param viewportHeightPx Total viewport height in pixels.
+ *
+ * If using a top-origin DOM coordinate (e.g. getBoundingClientRect().top),
+ * convert it using: viewportHeightPx - targetOffsetYPx.
+ */
 export function calculateMobileThumbZoneDifficulty(
   targetOffsetYPx: number,
   viewportHeightPx: number,
